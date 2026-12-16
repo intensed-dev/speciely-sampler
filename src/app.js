@@ -19,6 +19,7 @@ function renderAlbum() {
 	$("#album-author").textContent = safeText(album.author, "Unknown artist");
 	$("#album-year").textContent = safeText(String(album.year || ""), "");
 	$("#album-description").textContent = safeText(album.description);
+	$("#description-wrap").hidden = !safeText(album.description);
 	$("#album-cover").src = safeText(album.cover, "sampler/cover.svg");
 	$("#album-cover").alt = safeText(album.title, "Album") + " cover";
 	$("#track-count").textContent = state.tracks.length + (state.tracks.length === 1 ? " track" : " tracks");
@@ -47,7 +48,7 @@ function renderTracks() {
 		number.textContent = String(index + 1);
 		const playIcon = document.createElement("span");
 		playIcon.className = "row-play";
-		playIcon.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>';
+		playIcon.innerHTML = '<i data-lucide="play" aria-hidden="true"></i>';
 		number.append(playIcon);
 		const main = document.createElement("div");
 		main.className = "track-main";
@@ -96,11 +97,12 @@ function updatePlayer() {
 	const playing = !audio.paused && Boolean(audio.src);
 	["#toggle-play", "#full-toggle"].forEach((selector) => {
 		const button = $(selector);
-		button.innerHTML = playing ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
+		button.innerHTML = playing ? '<i data-lucide="pause" aria-hidden="true"></i>' : '<i data-lucide="play" aria-hidden="true"></i>';
 		button.setAttribute("aria-label", playing ? "Pause" : "Play");
 	});
 	$("#track-count").textContent = state.tracks.length + (state.tracks.length === 1 ? " track" : " tracks");
 	renderTracks();
+	if (window.lucide) window.lucide.createIcons();
 }
 
 function playTrack(index) {
@@ -182,6 +184,7 @@ async function init() {
 		renderAlbum();
 		renderTracks();
 		updatePlayer();
+		if (window.lucide) window.lucide.createIcons();
 	} catch (error) {
 		console.error(error);
 		$("#album-title").textContent = "Sampler could not be loaded";
