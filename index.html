@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#090b0a">
+	<meta name="description" content="A customizable music album player powered by Speciely Sampler.">
+	<title>Speciely Sampler</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="src/styles.css">
+	<script src="src/app.js" defer></script>
+</head>
+<body>
+	<div class="app-shell">
+		<header class="topbar">
+			<a class="wordmark" href="./" aria-label="Speciely Sampler home"><span class="brand-mark"><i></i><i></i><i></i></span>speciely<span class="wordmark-light">sampler</span></a>
+			<div class="topbar-label">A personal listening space</div>
+		</header>
+
+		<main>
+			<section class="album-hero" aria-labelledby="album-title">
+				<div class="cover-wrap">
+					<img id="album-cover" class="album-cover" src="sampler/cover.svg" alt="Album cover">
+				</div>
+				<div class="album-copy">
+					<p class="eyebrow">ALBUM</p>
+					<h1 id="album-title">Loading album…</h1>
+					<div class="album-byline"><span id="album-author"></span><span class="dot"></span><span id="album-year"></span><span class="dot"></span><span id="track-count"></span></div>
+					<p id="album-description" class="album-description"></p>
+					<div class="hero-actions">
+						<button class="button button-primary" id="play-album" type="button"><span class="play-glyph">▶</span> Play</button>
+						<button class="icon-button" id="shuffle-album" type="button" aria-label="Shuffle album" title="Shuffle"><i class="fa-shuffle"></i></button>
+					</div>
+				</div>
+			</section>
+
+			<section class="track-section" aria-label="Album tracks">
+				<div class="section-heading"><div><p class="eyebrow">THE RECORD</p><h2>Tracklist</h2></div><span class="list-hint">Select a track to start listening</span></div>
+				<div class="track-header"><span>#</span><span>Title</span><span class="track-album-heading">Release</span><span class="duration-heading"> <i class="fa-clock"></i> </span></div>
+				<div id="track-list" class="track-list" aria-live="polite">
+					<div class="empty-state">Loading tracks…</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="footer"><span>Powered by <strong>Speciely Sampler</strong></span><span id="footer-album"></span></footer>
+	</div>
+
+	<div class="player-bar" id="player-bar">
+		<div class="player-track">
+			<img id="player-cover" src="sampler/cover.svg" alt="">
+			<div class="player-track-copy"><strong id="player-title">Nothing playing</strong><span id="player-author">Choose a track</span></div>
+		</div>
+		<div class="player-center">
+			<div class="player-controls">
+				<button id="previous-track" class="control-button" type="button" aria-label="Previous track" title="Previous"><i class="fa-backward-step"></i></button>
+				<button id="toggle-play" class="control-button control-main" type="button" aria-label="Play" title="Play"><i class="fa-play"></i></button>
+				<button id="next-track" class="control-button" type="button" aria-label="Next track" title="Next"><i class="fa-forward-step"></i></button>
+			</div>
+			<div class="progress-row"><span id="current-time">0:00</span><input id="seek-bar" type="range" min="0" max="1000" value="0" aria-label="Seek through track"><span id="total-time">0:00</span></div>
+		</div>
+		<div class="player-right"><button id="open-fullscreen" class="control-button fullscreen-trigger" type="button" aria-label="Open full player" title="Full player"><i class="fa-up-right-and-down-left-from-center"></i></button></div>
+	</div>
+
+	<section id="full-player" class="full-player" aria-hidden="true">
+		<button id="close-fullscreen" class="close-fullscreen" type="button" aria-label="Close full player"><i class="fa-xmark"></i></button>
+		<div class="full-player-content">
+			<p class="eyebrow">NOW PLAYING</p>
+			<img id="full-cover" src="sampler/cover.svg" alt="Album cover">
+			<h2 id="full-title">Nothing playing</h2>
+			<p id="full-author"></p>
+			<div class="full-progress"><span id="full-current-time">0:00</span><input id="full-seek-bar" type="range" min="0" max="1000" value="0" aria-label="Seek through track"><span id="full-total-time">0:00</span></div>
+			<div class="full-controls"><button id="full-previous" class="control-button" type="button" aria-label="Previous track"><i class="fa-backward-step"></i></button><button id="full-toggle" class="control-button control-main" type="button" aria-label="Play"><i class="fa-play"></i></button><button id="full-next" class="control-button" type="button" aria-label="Next track"><i class="fa-forward-step"></i></button></div>
+		</div>
+	</section>
+
+	<audio id="audio" preload="metadata"></audio>
+	<script src="https://kit.fontawesome.com/4e5f3b3c5a.js" crossorigin="anonymous"></script>
+</body>
+</html>
