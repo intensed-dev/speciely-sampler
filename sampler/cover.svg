@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+	<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7f36b"/><stop offset="1" stop-color="#1b3422"/></linearGradient><radialGradient id="r"><stop stop-color="#d9ffad" stop-opacity=".8"/><stop offset="1" stop-color="#d9ffad" stop-opacity="0"/></radialGradient></defs>
+	<rect width="800" height="800" fill="#101811"/><circle cx="630" cy="170" r="360" fill="url(#r)"/><path d="M0 590 800 160v640H0Z" fill="url(#g)" opacity=".8"/><circle cx="400" cy="400" r="220" fill="none" stroke="#e8ffd7" stroke-opacity=".7" stroke-width="2"/><circle cx="400" cy="400" r="170" fill="none" stroke="#e8ffd7" stroke-opacity=".35" stroke-width="2"/><path d="M400 145v510M145 400h510" stroke="#e8ffd7" stroke-opacity=".5" stroke-width="2"/><text x="400" y="730" text-anchor="middle" fill="#f3ffe9" font-family="Arial,sans-serif" font-size="26" letter-spacing="12">SPECIE LY</text>
+</svg>
